@@ -36,7 +36,10 @@ def ask(question: str) -> str:
     
     print(f"Response time: {end_time - start_time:.2f} seconds")
 
-    # print("Raw response:", llm_response)
+    PRICE_IN, PRICE_OUT = 0.15, 0.60    # USD per 1M tokens for gpt-4o-mini: the list price when written; check the OpenAI pricing page
+    cost = llm_response.usage.prompt_tokens * PRICE_IN / 1_000_000 + llm_response.usage.completion_tokens * PRICE_OUT / 1_000_000
+
+    print(f"Cost: ${cost:.6f} for {llm_response.usage.prompt_tokens + llm_response.usage.completion_tokens} tokens")
     
     return llm_response.choices[0].message.content
 
