@@ -33,7 +33,7 @@ def ask(question: str) -> str:
     )
 
     end_time = time.perf_counter()
-    # print(f"Response time: {end_time - start_time:.2f} seconds")
+    
     print(f"Response time: {end_time - start_time:.2f} seconds")
 
     # print("Raw response:", llm_response)
