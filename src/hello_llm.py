@@ -4,8 +4,10 @@ hello_llm.py — Your first OpenAI API call.
 Run it from the repo root: python src/hello_llm.py "What is RAG in one sentence?
 """
 
+import json
 import os
 import sys
+import time
 from openai import OpenAI
 from dotenv import load_dotenv
 
@@ -16,6 +18,8 @@ print("Key loaded:", bool(os.getenv("OPENAI_API_KEY")))
 client = OpenAI()
 
 def ask(question: str) -> str:
+    start_time = time.perf_counter()
+
     """
     Send one question to the LLM and return the answer.
     """
@@ -28,6 +32,12 @@ def ask(question: str) -> str:
         temperature=0.3,
     )
 
+    end_time = time.perf_counter()
+    # print(f"Response time: {end_time - start_time:.2f} seconds")
+    print(f"Response time: {end_time - start_time:.2f} seconds")
+
+    # print("Raw response:", llm_response)
+    
     return llm_response.choices[0].message.content
 
 if __name__ == "__main__":
